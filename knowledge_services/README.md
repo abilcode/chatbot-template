@@ -1,0 +1,1 @@
+docker run --name pgvector-knowledge-template -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=knowlegde_template -p 6024:5432 -d pgvector/pgvector:pg16

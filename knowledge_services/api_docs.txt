@@ -1,0 +1,336 @@
+# JSONPlaceholder API Documentation
+
+## Base Information
+- **Base URL**: https://jsonplaceholder.typicode.com/
+- **Type**: Free fake REST API for testing and prototyping
+- **Total Resources**: 6 different resource types
+- **Request Format**: JSON
+- **Response Format**: JSON
+
+## Available Resources
+1. **Posts**: 100 posts available
+2. **Comments**: 500 comments available
+3. **Albums**: 100 albums available
+4. **Photos**: 5000 photos available
+5. **Todos**: 200 todos available
+6. **Users**: 10 users available
+
+## Supported HTTP Methods
+- **GET**: Retrieve data
+- **POST**: Create new data
+- **PUT**: Update entire resource
+- **PATCH**: Partially update resource
+- **DELETE**: Remove resource
+
+## Posts Endpoints
+
+### Get all posts
+- **Endpoint**: GET /posts
+- **Description**: Retrieve all posts
+- **URL**: https://jsonplaceholder.typicode.com/posts
+- **Response**: Array of post objects
+
+### Get specific post
+- **Endpoint**: GET /posts/{id}
+- **Description**: Retrieve a specific post by ID
+- **URL**: https://jsonplaceholder.typicode.com/posts/1
+- **Parameter**: id (1-100)
+- **Response**: Single post object
+
+### Get comments for a post
+- **Endpoint**: GET /posts/{id}/comments
+- **Description**: Get all comments for a specific post
+- **URL**: https://jsonplaceholder.typicode.com/posts/1/comments
+- **Parameter**: id (post ID)
+- **Response**: Array of comment objects
+
+### Create new post
+- **Endpoint**: POST /posts
+- **Description**: Create a new post
+- **URL**: https://jsonplaceholder.typicode.com/posts
+- **Body**: JSON with title, body, userId
+- **Response**: Created post object with new ID
+
+### Update post
+- **Endpoint**: PUT /posts/{id}
+- **Description**: Update entire post
+- **URL**: https://jsonplaceholder.typicode.com/posts/1
+- **Body**: JSON with title, body, userId, id
+- **Response**: Updated post object
+
+### Partially update post
+- **Endpoint**: PATCH /posts/{id}
+- **Description**: Partially update post
+- **URL**: https://jsonplaceholder.typicode.com/posts/1
+- **Body**: JSON with fields to update
+- **Response**: Updated post object
+
+### Delete post
+- **Endpoint**: DELETE /posts/{id}
+- **Description**: Delete a post
+- **URL**: https://jsonplaceholder.typicode.com/posts/1
+- **Response**: Empty object {}
+
+## Comments Endpoints
+
+### Get all comments
+- **Endpoint**: GET /comments
+- **Description**: Retrieve all comments
+- **URL**: https://jsonplaceholder.typicode.com/comments
+- **Response**: Array of comment objects
+
+### Get specific comment
+- **Endpoint**: GET /comments/{id}
+- **Description**: Retrieve a specific comment by ID
+- **URL**: https://jsonplaceholder.typicode.com/comments/1
+- **Parameter**: id (1-500)
+- **Response**: Single comment object
+
+### Get comments by post ID
+- **Endpoint**: GET /comments?postId={postId}
+- **Description**: Get comments for a specific post using query parameter
+- **URL**: https://jsonplaceholder.typicode.com/comments?postId=1
+- **Parameter**: postId (query parameter)
+- **Response**: Array of comment objects
+
+## Users Endpoints
+
+### Get all users
+- **Endpoint**: GET /users
+- **Description**: Retrieve all users data
+- **URL**: https://jsonplaceholder.typicode.com/users
+- **Response**: Array of user objects
+
+### Get specific user
+- **Endpoint**: GET /users/{id}
+- **Description**: Retrieve specific user data by ID
+- **URL**: https://jsonplaceholder.typicode.com/users/1
+- **Parameter**: id (1-10)
+- **Response**: Single user object with complete profile
+
+### Get user's posts
+- **Endpoint**: GET /users/{id}/posts
+- **Description**: Get all posts by a specific user
+- **URL**: https://jsonplaceholder.typicode.com/users/1/posts
+- **Parameter**: id (user ID)
+- **Response**: Array of post objects
+
+### Get user's albums
+- **Endpoint**: GET /users/{id}/albums
+- **Description**: Get all albums by a specific user
+- **URL**: https://jsonplaceholder.typicode.com/users/1/albums
+- **Parameter**: id (user ID)
+- **Response**: Array of album objects
+
+### Get user's todos
+- **Endpoint**: GET /users/{id}/todos
+- **Description**: Get all todos by a specific user
+- **URL**: https://jsonplaceholder.typicode.com/users/1/todos
+- **Parameter**: id (user ID)
+- **Response**: Array of todo objects
+
+## Albums Endpoints
+
+### Get all albums
+- **Endpoint**: GET /albums
+- **Description**: Retrieve all albums
+- **URL**: https://jsonplaceholder.typicode.com/albums
+- **Response**: Array of album objects
+
+### Get specific album
+- **Endpoint**: GET /albums/{id}
+- **Description**: Retrieve a specific album by ID
+- **URL**: https://jsonplaceholder.typicode.com/albums/1
+- **Parameter**: id (1-100)
+- **Response**: Single album object
+
+### Get album photos
+- **Endpoint**: GET /albums/{id}/photos
+- **Description**: Get all photos in a specific album
+- **URL**: https://jsonplaceholder.typicode.com/albums/1/photos
+- **Parameter**: id (album ID)
+- **Response**: Array of photo objects
+
+## Photos Endpoints
+
+### Get all photos
+- **Endpoint**: GET /photos
+- **Description**: Retrieve all photos
+- **URL**: https://jsonplaceholder.typicode.com/photos
+- **Response**: Array of photo objects
+
+### Get specific photo
+- **Endpoint**: GET /photos/{id}
+- **Description**: Retrieve a specific photo by ID
+- **URL**: https://jsonplaceholder.typicode.com/photos/1
+- **Parameter**: id (1-5000)
+- **Response**: Single photo object
+
+### Get photos by album
+- **Endpoint**: GET /photos?albumId={albumId}
+- **Description**: Get photos for a specific album using query parameter
+- **URL**: https://jsonplaceholder.typicode.com/photos?albumId=1
+- **Parameter**: albumId (query parameter)
+- **Response**: Array of photo objects
+
+## Todos Endpoints
+
+### Get all todos
+- **Endpoint**: GET /todos
+- **Description**: Retrieve all todos
+- **URL**: https://jsonplaceholder.typicode.com/todos
+- **Response**: Array of todo objects
+
+### Get specific todo
+- **Endpoint**: GET /todos/{id}
+- **Description**: Retrieve a specific todo by ID
+- **URL**: https://jsonplaceholder.typicode.com/todos/1
+- **Parameter**: id (1-200)
+- **Response**: Single todo object
+
+### Get todos by user
+- **Endpoint**: GET /todos?userId={userId}
+- **Description**: Get todos for a specific user using query parameter
+- **URL**: https://jsonplaceholder.typicode.com/todos?userId=1
+- **Parameter**: userId (query parameter)
+- **Response**: Array of todo objects
+
+## Data Structure Examples
+
+### Post Object
+```json
+{
+  "userId": 1,
+  "id": 1,
+  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+  "body": "quia et suscipit suscipit recusandae consequuntur expedita et cum reprehenderit molestiae ut ut quas totam nostrum rerum est autem sunt rem eveniet architecto"
+}
+```
+
+### Comment Object
+```json
+{
+  "postId": 1,
+  "id": 1,
+  "name": "id labore ex et quam laborum",
+  "email": "Eliseo@gardner.biz",
+  "body": "laudantium enim quasi est quidem magnam voluptate ipsam eos tempora quo necessitatibus dolor quam autem quasi reiciendis et nam sapiente accusantium"
+}
+```
+
+### User Object
+```json
+{
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874",
+    "geo": {
+      "lat": "-37.3159",
+      "lng": "81.1496"
+    }
+  },
+  "phone": "1-770-736-8031 x56442",
+  "website": "hildegard.org",
+  "company": {
+    "name": "Romaguera-Crona",
+    "catchPhrase": "Multi-layered client-server neural-net",
+    "bs": "harness real-time e-markets"
+  }
+}
+```
+
+### Album Object
+```json
+{
+  "userId": 1,
+  "id": 1,
+  "title": "quidem molestiae enim"
+}
+```
+
+### Photo Object
+```json
+{
+  "albumId": 1,
+  "id": 1,
+  "title": "accusamus beatae ad facilis cum similique qui sunt",
+  "url": "https://via.placeholder.com/600/92c952",
+  "thumbnailUrl": "https://via.placeholder.com/150/92c952"
+}
+```
+
+### Todo Object
+```json
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}
+```
+
+## Usage Examples
+
+### JavaScript Fetch
+```javascript
+// Get all posts
+fetch('https://jsonplaceholder.typicode.com/posts')
+  .then(response => response.json())
+  .then(json => console.log(json))
+
+// Get specific post
+fetch('https://jsonplaceholder.typicode.com/posts/1')
+  .then(response => response.json())
+  .then(json => console.log(json))
+
+// Create new post
+fetch('https://jsonplaceholder.typicode.com/posts', {
+  method: 'POST',
+  body: JSON.stringify({
+    title: 'foo',
+    body: 'bar',
+    userId: 1,
+  }),
+  headers: {
+    'Content-type': 'application/json; charset=UTF-8',
+  },
+})
+.then((response) => response.json())
+.then((json) => console.log(json));
+```
+
+### cURL Examples
+```bash
+# Get all posts
+curl https://jsonplaceholder.typicode.com/posts
+
+# Get specific user
+curl https://jsonplaceholder.typicode.com/users/1
+
+# Create new post
+curl -X POST https://jsonplaceholder.typicode.com/posts \
+  -H "Content-Type: application/json" \
+  -d '{"title": "foo", "body": "bar", "userId": 1}'
+
+# Update post
+curl -X PUT https://jsonplaceholder.typicode.com/posts/1 \
+  -H "Content-Type: application/json" \
+  -d '{"id": 1, "title": "foo", "body": "bar", "userId": 1}'
+
+# Delete post
+curl -X DELETE https://jsonplaceholder.typicode.com/posts/1
+```
+
+## Important Notes
+- All POST, PUT, PATCH, DELETE operations are fake - they simulate the action but don't actually persist data
+- Useful for testing and prototyping applications
+- Responses are consistent and predictable
+- Resources are interconnected (posts belong to users, comments belong to posts, etc.)
+- No authentication required
+- CORS enabled for all origins

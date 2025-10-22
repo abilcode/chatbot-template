@@ -1,0 +1,1 @@
+docker run --name chat-postgres-template -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=chat_pg_template -p 5431:5432 -d postgres:16
